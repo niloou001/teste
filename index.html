@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio | Nicolas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0b0b10, #141420);
+      color: #f1f1f1;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 15, 25, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(155, 124, 255, 0.2);
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav h1 {
+      color: #9b7cff;
+      font-weight: 600;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #f1f1f1;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #9b7cff;
+      transition: width 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #9b7cff;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 120px 20px 80px;
+    }
+
+    /* ===== SOBRE ===== */
+    .sobre {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+      flex-wrap: wrap;
+    }
+
+    .sobre img {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #9b7cff;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    .sobre img:hover {
+      transform: scale(1.05) rotate(2deg);
+      box-shadow: 0 0 30px rgba(155, 124, 255, 0.6);
+    }
+
+    .sobre-texto h2 {
+      font-size: 32px;
+      margin-bottom: 15px;
+      color: #9b7cff;
+    }
+
+    .sobre-texto p {
+      line-height: 1.7;
+      color: #d6d6e0;
+    }
+
+    /* ===== HABILIDADES ===== */
+    .habilidades {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: rgba(30, 30, 50, 0.8);
+      border: 1px solid rgba(155, 124, 255, 0.3);
+      padding: 30px;
+      border-radius: 16px;
+      text-align: center;
+      transition: transform 0.4s, box-shadow 0.4s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-12px) scale(1.03);
+      box-shadow: 0 20px 40px rgba(155, 124, 255, 0.35);
+    }
+
+    .card h3 {
+      color: #9b7cff;
+      margin-bottom: 10px;
+    }
+
+    /* ===== CONTATO ===== */
+    .contato {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .contato .card {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    /* ===== MUSIC PLAYER + VOLUME ===== */
+    .music-player {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(25, 25, 45, 0.95);
+      border: 1px solid rgba(155, 124, 255, 0.4);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 0 25px rgba(155, 124, 255, 0.35);
+      z-index: 200;
+    }
+
+    .music-player button {
+      background: none;
+      border: none;
+      color: #9b7cff;
+      font-size: 20px;
+      cursor: pointer;
+      transition: transform 0.3s, color 0.3s;
+    }
+
+    .music-player button:hover {
+      transform: scale(1.2);
+      color: #c7b6ff;
+    }
+
+    .music-player span {
+      font-size: 14px;
+      color: #e0dcff;
+      white-space: nowrap;
+    }
+
+    .volume-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 10px;
+      border-left: 1px solid rgba(155, 124, 255, 0.3);
+    }
+
+    .volume-wrapper i {
+      color: #9b7cff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .volume-wrapper i:hover {
+      color: #c7b6ff;
+      transform: scale(1.15);
+    }
+
+    .volume-wrapper input[type=range] {
+      -webkit-appearance: none;
+      width: 70px;
+      height: 4px;
+      background: linear-gradient(90deg, #9b7cff, #c7b6ff);
+      border-radius: 10px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .volume-wrapper input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      background: #9b7cff;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(155, 124, 255, 0.8);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #0f0f18;
+      border-top: 1px solid rgba(155, 124, 255, 0.2);
+      color: #aaa;
+    }
+    audio {
+  display: none;
+}
+
+
+    @media (max-width: 768px) {
+      .sobre {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <h1>Nicolas.dev</h1>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#skills">Habilidades</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section id="sobre">
+  <div class="sobre">
+    <img src="eu.png" alt="Minha foto">
+    <div class="sobre-texto">
+      <h2>Sobre mim</h2>
+      <p>
+        Sou estudante da ETEC João Belarmino, em Amparo - SP, cursando o 2º ano de Desenvolvimento de Sistemas.
+        Tenho 16 anos (farei 17 em setembro) e busco evoluir constantemente como programador,
+        com foco em front-end e lógica de programação.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2 style="color:#9b7cff; font-size:32px;">Habilidades</h2>
+  <div class="habilidades">
+    <div class="card"><h3>HTML</h3><p>Estruturação semântica</p></div>
+    <div class="card"><h3>CSS</h3><p>Layouts modernos e animações</p></div>
+    <div class="card"><h3>C++</h3><p>Lógica e fundamentos</p></div>
+    <div class="card"><h3>Aprendendo</h3><p>Novas tecnologias</p></div>
+    <div class="card"><h3>Cursando IA</h3><p>Buscando conhecimento sobre Inteligencia Artificial</p></div>
+  </div>
+</section>
+
+<section id="contato">
+  <h2 style="color:#9b7cff; font-size:32px;">Contato</h2>
+  <div class="contato">
+    <div class="card"><h3>Telefone</h3><p>19 99892-5523</p></div>
+    <div class="card"><h3>Email</h3><p>nicooliveira645@gmail.com</p></div>
+    <div class="card"><h3>LinkedIn</h3><p>https://www.linkedin.com/in/nicolas-oliveira-93a069384/</p></div>
+  </div>
+</section>
+
+<!-- ===== MUSIC PLAYER HTML ===== -->
+<div class="music-player">
+  <button onclick="prevMusic()">⏮</button>
+  <button onclick="togglePlay()" id="playBtn">▶</button>
+  <button onclick="nextMusic()">⏭</button>
+  <span id="musicName">Música 1</span>
+
+  <!-- Volume grudado no player -->
+  <div class="volume-wrapper">
+    <i id="volumeIcon">🔊</i>
+    <input type="range" min="0" max="1" step="0.01" value="0.5" id="volumeRange">
+  </div>
+</div>
+
+
+<audio id="audio"></audio>
+
+<footer>
+  <p>© 2026 - Nicolas | Portfólio</p>
+</footer>
+
+<script>
+  const musicas = [
+    { nome: 'K.', src: 'K.mp3.mp3' },
+    { nome: 'Chove Chuva', src: 'chove chuva.mp3' },
+    { nome: 'Beanie', src: 'benie.mp3' }
+  ];
+
+  let index = 0;
+
+  const audio = document.getElementById('audio');
+  const playBtn = document.getElementById('playBtn');
+  const musicName = document.getElementById('musicName');
+  const volumeRange = document.getElementById('volumeRange');
+  const volumeIcon = document.getElementById('volumeIcon');
+
+  // ===== CARREGA MÚSICA =====
+  function loadMusic() {
+    audio.src = musicas[index].src;
+    musicName.textContent = musicas[index].nome;
+  }
+
+  // ===== PLAY / PAUSE =====
+  function togglePlay() {
+    if (audio.paused) {
+      audio.play();
+      playBtn.textContent = '⏸';
+    } else {
+      audio.pause();
+      playBtn.textContent = '▶';
+    }
+  }
+
+  // ===== NEXT / PREV =====
+  function nextMusic() {
+    index = (index + 1) % musicas.length;
+    loadMusic();
+    audio.play();
+    playBtn.textContent = '⏸';
+  }
+
+  function prevMusic() {
+    index = (index - 1 + musicas.length) % musicas.length;
+    loadMusic();
+    audio.play();
+    playBtn.textContent = '⏸';
+  }
+
+  // ===== VOLUME =====
+  audio.volume = volumeRange.value;
+
+  volumeRange.addEventListener('input', () => {
+    audio.volume = volumeRange.value;
+
+    if (audio.volume == 0) volumeIcon.textContent = '🔇';
+    else if (audio.volume < 0.5) volumeIcon.textContent = '🔉';
+    else volumeIcon.textContent = '🔊';
+  });
+
+  loadMusic();
+</script>
+
+
+</body>
+</html>
